@@ -16,6 +16,9 @@ ComplementNB                     acurácia = 0.785 (±0.130)   F1-macro = 0.744 
 
 Modelo escolhido (maior F1-macro): ComplementNB
 
+Acertos fora da amostra: 36 de 48 (75%)
+Intervalo de confiança de 95% (Wilson): 61% a 85%
+
 === Desempenho por categoria ===
                         precision    recall  f1-score   support
 

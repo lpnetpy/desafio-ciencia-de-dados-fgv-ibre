@@ -1,0 +1,50 @@
+=== TF-IDF x Embeddings (validação cruzada 5 x 5, mesmos sorteios) ===
+TF-IDF + ComplementNB              acurácia = 0.785 (±0.130)   F1-macro = 0.744 (±0.128)
+Embeddings + Regressão Logística   acurácia = 0.857 (±0.099)   F1-macro = 0.823 (±0.131)
+
+Diferença média de F1-macro (embeddings - TF-IDF): +0.079
+Embeddings melhores em 16 das 25 rodadas, empate em 1, piores em 8
+
+=== TF-IDF: 36 de 48 acertos (IC 95%: 61% a 85%) ===
+                        precision    recall  f1-score   support
+
+   Atividade Econômica       0.33      0.12      0.18         8
+       Contas Públicas       0.88      0.88      0.88         8
+              Inflação       0.73      1.00      0.84         8
+   Mercado de Trabalho       0.86      0.75      0.80         8
+    Política Monetária       0.73      1.00      0.84         8
+Setor Externo e Câmbio       0.75      0.75      0.75         8
+
+              accuracy                           0.75        48
+             macro avg       0.71      0.75      0.72        48
+          weighted avg       0.71      0.75      0.72        48
+
+
+=== Embeddings: 42 de 48 acertos (IC 95%: 75% a 94%) ===
+                        precision    recall  f1-score   support
+
+   Atividade Econômica       1.00      0.88      0.93         8
+       Contas Públicas       0.73      1.00      0.84         8
+              Inflação       1.00      0.88      0.93         8
+   Mercado de Trabalho       0.89      1.00      0.94         8
+    Política Monetária       1.00      0.75      0.86         8
+Setor Externo e Câmbio       0.75      0.75      0.75         8
+
+              accuracy                           0.88        48
+             macro avg       0.89      0.88      0.88        48
+          weighted avg       0.89      0.88      0.88        48
+
+=== Previsões das notícias sem categoria: TF-IDF x Embeddings ===
+ id                  tfidf             embeddings                                                                                titulo concordam
+  4    Atividade Econômica    Atividade Econômica       Vendas no varejo avançam 0,7% em julho com impulso do comércio de supermercados       sim
+ 16     Política Monetária     Política Monetária                           Juros futuros sobem após fala de dirigente do Banco Central       sim
+ 22 Setor Externo e Câmbio Setor Externo e Câmbio                          Dólar fecha acima de R$ 5,50 com aversão a risco no exterior       sim
+ 27        Contas Públicas        Contas Públicas          Tesouro capta R$ 31 bilhões em leilão de títulos públicos com alta nas taxas       sim
+ 29    Mercado de Trabalho    Mercado de Trabalho               Número de trabalhadores por aplicativo passa de 1,7 milhão, aponta IBGE       sim
+ 31               Inflação               Inflação                   Confiança do comércio cai pelo segundo mês seguido, aponta sondagem       sim
+ 33    Mercado de Trabalho    Mercado de Trabalho                     Taxa de desocupação cai para 6,6% no trimestre encerrado em abril       sim
+ 37     Política Monetária     Política Monetária Fed mantém juros nos EUA e Copom avalia impacto sobre a política monetária brasileira       sim
+ 41               Inflação    Mercado de Trabalho               INCC-M sobe 0,62% e custo da construção reflete reajuste da mão de obra       NÃO
+ 42               Inflação               Inflação                  IPA agropecuário recua e reduz pressão sobre os preços ao consumidor       sim
+ 60        Contas Públicas        Contas Públicas                                  Dívida bruta do governo geral sobe para 78,1% do PIB       sim
+ 61 Setor Externo e Câmbio     Política Monetária Banco Central faz leilão de linha de US$ 2 bilhões para conter volatilidade do câmbio       NÃO

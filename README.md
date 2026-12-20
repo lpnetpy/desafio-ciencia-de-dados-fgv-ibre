@@ -6,12 +6,13 @@ Neste projeto eu limpo 63 notícias econômicas (fictícias, de 2024), monto um 
 
 - **Limpeza:** os textos vieram cheios de HTML e rodapés de site. Depois da limpeza ficaram **60 notícias** (tirei 1 vazia e 2 duplicadas).
 - **Busca:** acerta bem quando a consulta tem um tema só. Exemplo: em "valorização do dólar" ela encontrou uma notícia sobre "desvalorização do real", sem as mesmas palavras.
-- **Classificação:** cerca de **75% de acerto** na validação, contra 10% de um chute fixo. O ponto fraco é a categoria **Atividade Econômica**, que o modelo quase nunca acerta.
+- **Classificação (TF-IDF):** cerca de **75% de acerto** na validação (intervalo de confiança de 95%: 61% a 85%), contra 10% de um chute fixo. O ponto fraco é a categoria **Atividade Econômica**, que o modelo quase nunca acerta.
+- **Bônus (embeddings):** trocando o TF-IDF pelos embeddings da Etapa 2, o acerto sobe para cerca de **86%**, e "Atividade Econômica" passa de 1 para 7 acertos em 8.
 - **Confiança nas previsões:** moderada. Espero de 2 a 4 erros nas 12 previsões, e aponto abaixo quais são as mais duvidosas.
 
 ## Como rodar
 
-Precisa de Python 3.10 ou mais novo.
+Testado com Python 3.14. As versões exatas das bibliotecas estão no `requirements.txt`.
 
 ```bash
 git clone <URL-DO-REPOSITORIO>
@@ -25,6 +26,7 @@ python src/limpeza.py              # Etapa 1
 python src/embeddings.py           # Etapa 2 (na 1ª vez baixa o modelo, ~470 MB)
 python src/busca.py                # Etapa 3
 python src/classificacao.py        # Etapa 4
+python src/bonus_embeddings.py     # Bônus (precisa da Etapa 2)
 ```
 
 Tudo roda no próprio computador, sem API paga nem chave de acesso. A internet só é usada para baixar o modelo da Etapa 2, que é gratuito.
@@ -37,7 +39,7 @@ Também dá para fazer uma busca livre: `python src/busca.py "sua consulta aqui"
 dados/noticias_brutas.json     dados originais do desafio
 dados/noticias_limpas.csv      notícias depois da limpeza (Etapa 1)
 src/                           um script para cada etapa
-resultados/                    resultados da busca, métricas, erros e previsões detalhadas
+resultados/                    resultados da busca, métricas, erros, previsões detalhadas e o bônus
 previsoes.csv                  categorias previstas (Etapa 4)
 ```
 
@@ -171,7 +173,9 @@ Escolhi o **ComplementNB**, que teve o maior F1-macro. Mas a diferença entre os
 
 ### Onde o modelo erra
 
-Fiz uma previsão para cada notícia usando um modelo que **não a viu no treino**. Ele acertou 36 de 48 (75%):
+Fiz uma previsão para cada notícia usando um modelo que **não a viu no treino**. Ele acertou **36 de 48 (75%)**.
+
+Como são só 48 notícias, esses 75% são uma estimativa com bastante incerteza. Calculei um **intervalo de confiança de 95%** pelo método de Wilson (que funciona melhor que a fórmula tradicional em amostras pequenas): a acurácia verdadeira deve estar entre **61% e 85%**. Ou seja, o modelo é claramente melhor que o chute, mas o número exato não é muito preciso.
 
 | Categoria | Precisão | Recall | F1 |
 |---|---|---|---|
@@ -206,19 +210,44 @@ Com cerca de 75% de acerto esperado, é razoável imaginar **de 2 a 4 erros** en
 
 ---
 
+## Bônus — Classificação com embeddings
+
+Como o TF-IDF só enxerga palavras iguais, testei se os **embeddings da Etapa 2**, que captam significado, classificam melhor. Usei uma Regressão Logística em cima dos vetores, **com os mesmos parâmetros da Etapa 4** (não ajustei nada olhando o resultado, para a comparação ser justa) e **os mesmos 25 sorteios** da validação.
+
+| Representação | Acurácia | F1-macro | Acertos fora da amostra (IC 95%) |
+|---|---|---|---|
+| TF-IDF + ComplementNB | 0,785 ± 0,130 | 0,744 ± 0,128 | 36 de 48 (61% a 85%) |
+| **Embeddings + Regressão Logística** | **0,857 ± 0,099** | **0,823 ± 0,131** | **42 de 48 (75% a 94%)** |
+
+- Comparando rodada a rodada, os embeddings foram melhores em **16 das 25**, piores em 8 e empataram em 1. A melhora média de F1-macro foi de **+0,08**.
+- O ganho está justamente onde o TF-IDF falhava: em **"Atividade Econômica" o modelo passou de 1 para 7 acertos em 8**. Faz sentido: notícias sobre PIB, indústria e safra usam palavras diferentes, mas falam do mesmo assunto, e é isso que o embedding capta.
+- Os intervalos de confiança ainda se sobrepõem, então não dá para afirmar com segurança estatística que os embeddings são melhores. Mas os sinais apontam todos para o mesmo lado.
+- Os embeddings foram calculados antes da validação, mas isso não vaza informação: o modelo de embeddings já vem pronto e não aprende nada com estas notícias.
+
+**Nas 12 notícias sem categoria**, os dois modelos concordam em 10. Discordam em duas:
+- **id 41** (INCC-M, custo da construção): TF-IDF diz Inflação, embeddings dizem Mercado de Trabalho. O INCC-M é um índice de preços da FGV, então acho que o TF-IDF está certo; os embeddings provavelmente foram puxados pela parte do texto sobre mão de obra.
+- **id 61** (Banco Central faz leilão de dólares): TF-IDF diz Setor Externo e Câmbio, embeddings dizem Política Monetária. Aqui também prefiro o TF-IDF, porque a notícia é sobre câmbio, mesmo sendo uma ação do Banco Central.
+
+Os dois também concordam em chamar a **id 31** (confiança do comércio) de Inflação, o que eu continuo achando errado.
+
+Por isso mantive o `previsoes.csv` com o TF-IDF, que é o que o desafio pede. As previsões dos embeddings estão em `resultados/previsoes_embeddings.csv` e o relatório completo em `resultados/bonus_embeddings.txt`. A conclusão é que os embeddings acertam mais na média, mas não são melhores em todos os casos.
+
+---
+
 ## Avaliação crítica
 
 **O que funcionou**
 - A limpeza tirou todo o lixo e foi conferida no final.
 - Os três modelos ficaram muito acima do chute fixo (cerca de 75% contra 10%), mesmo com só 48 notícias.
+- No bônus, os embeddings resolveram boa parte do problema de "Atividade Econômica".
 - A avaliação evitou dois erros comuns: a mesma notícia no treino e no teste (por isso tirei as duplicadas) e o TF-IDF "espiando" o teste.
 
 **O que não funcionou**
-- A categoria "Atividade Econômica", com só 1 acerto em 8.
+- Com TF-IDF, a categoria "Atividade Econômica" teve só 1 acerto em 8.
 - A escolha entre os modelos é frágil, porque a diferença entre eles é menor que a variação das notas.
 
 **O que eu faria com mais tempo**
-- Usar os **embeddings da Etapa 2 no classificador** e comparar com o TF-IDF (o bônus do desafio). Como os embeddings captam significado, podem ajudar justamente na categoria mais ampla.
+- Combinar TF-IDF e embeddings num único modelo, já que cada um acerta casos diferentes.
 - Usar validação aninhada, para escolher o modelo sem deixar a nota otimista.
 - Remover palavras muito comuns do português (stopwords) e reduzir as palavras à raiz (lematização).
 - Revisar com um especialista o que entra em "Atividade Econômica": se a própria categoria é ambígua, nenhum modelo vai separá-la bem.

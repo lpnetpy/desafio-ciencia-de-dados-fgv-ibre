@@ -38,6 +38,19 @@ def mostrar(texto=""):
     relatorio.append(texto)
 
 
+def intervalo_de_confianca(acertos, total, z=1.96):
+    """Intervalo de confiança de 95% para uma proporção (método de Wilson).
+
+    Com poucas notícias, "75% de acerto" é só uma estimativa. O intervalo mostra
+    a faixa em que a acurácia verdadeira provavelmente está. Uso Wilson em vez da
+    fórmula tradicional (p ± z·√(p(1-p)/n)) porque ela funciona melhor com amostras pequenas.
+    """
+    p = acertos / total
+    centro = (p + z**2 / (2 * total)) / (1 + z**2 / total)
+    margem = z * np.sqrt(p * (1 - p) / total + z**2 / (4 * total**2)) / (1 + z**2 / total)
+    return centro - margem, centro + margem
+
+
 def criar_tfidf():
     """Transforma texto em números, dando nota alta para palavras que
     aparecem muito numa notícia e são raras nas outras."""
@@ -54,7 +67,7 @@ def comparar_modelos(textos, categorias):
     """Testa cada modelo com validação cruzada e devolve o nome do melhor."""
     modelos = {
         "Baseline (chuta sempre a mesma)": DummyClassifier(strategy="most_frequent"),
-        "Regressão Logística": LogisticRegression(max_iter=2000, C=10, random_state=SEMENTE),
+        "Regressão Logística": LogisticRegression(max_iter=2000, alpha=0.1, random_state=SEMENTE),
         "LinearSVC": LinearSVC(C=1.0, random_state=SEMENTE),
         "ComplementNB": ComplementNB(),
     }
@@ -91,6 +104,11 @@ def analisar_erros(modelo, rotuladas):
         make_pipeline(criar_tfidf(), modelo), textos, categorias,
         cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=SEMENTE),
     )
+
+    acertos = (previstas == categorias).sum()
+    minimo, maximo = intervalo_de_confianca(acertos, len(categorias))
+    mostrar(f"\nAcertos fora da amostra: {acertos} de {len(categorias)} ({acertos / len(categorias):.0%})")
+    mostrar(f"Intervalo de confiança de 95% (Wilson): {minimo:.0%} a {maximo:.0%}")
 
     mostrar("\n=== Desempenho por categoria ===")
     mostrar(classification_report(categorias, previstas, zero_division=0))
