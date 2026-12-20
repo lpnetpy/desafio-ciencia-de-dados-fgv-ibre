@@ -1,5 +1,5 @@
-Rotuladas: 48 | sem categoria: 12
-Noticias por categoria:
+Notícias com categoria: 48 | sem categoria: 12
+Notícias por categoria:
 categoria
 Contas Públicas           8
 Mercado de Trabalho       8
@@ -8,15 +8,15 @@ Setor Externo e Câmbio    8
 Inflação                  8
 Atividade Econômica       8
 
-=== Validacao cruzada (5 folds x 5 repeticoes) ===
-Baseline (classe mais frequente)   acuracia=0.104 (+-0.005)  F1-macro=0.032 (+-0.001)
-Regressao Logistica                acuracia=0.735 (+-0.142)  F1-macro=0.688 (+-0.151)
-LinearSVC                          acuracia=0.777 (+-0.129)  F1-macro=0.727 (+-0.141)
-ComplementNB                       acuracia=0.785 (+-0.130)  F1-macro=0.744 (+-0.128)
+=== Comparação dos modelos (validação cruzada 5 x 5) ===
+Baseline (chuta sempre a mesma)  acurácia = 0.104 (±0.005)   F1-macro = 0.032 (±0.001)
+Regressão Logística              acurácia = 0.735 (±0.142)   F1-macro = 0.688 (±0.151)
+LinearSVC                        acurácia = 0.777 (±0.129)   F1-macro = 0.727 (±0.141)
+ComplementNB                     acurácia = 0.785 (±0.130)   F1-macro = 0.744 (±0.128)
 
-Modelo escolhido (maior F1-macro medio): ComplementNB
+Modelo escolhido (maior F1-macro): ComplementNB
 
-=== Relatorio por classe (previsoes fora da amostra) ===
+=== Desempenho por categoria ===
                         precision    recall  f1-score   support
 
    Atividade Econômica       0.33      0.12      0.18         8
@@ -30,7 +30,7 @@ Setor Externo e Câmbio       0.75      0.75      0.75         8
              macro avg       0.71      0.75      0.72        48
           weighted avg       0.71      0.75      0.72        48
 
-Matriz de confusao (linhas = real, colunas = previsto):
+Matriz de confusão (linha = categoria real, coluna = prevista):
                         Atividade Econômica  Contas Públicas  Inflação  Mercado de Trabalho  Política Monetária  Setor Externo e Câmbio
 Atividade Econômica                       1                1         2                    1                   1                       2
 Contas Públicas                           0                7         0                    0                   1                       0
@@ -39,7 +39,7 @@ Mercado de Trabalho                       1                0         1          
 Política Monetária                        0                0         0                    0                   8                       0
 Setor Externo e Câmbio                    1                0         0                    0                   1                       6
 
-12 erros de 48:
+12 erros em 48 notícias:
  id                                                                                  titulo              categoria               previsto
   6                         Real tem a maior desvalorização entre moedas emergentes em 2024 Setor Externo e Câmbio     Política Monetária
  19                       Confiança da indústria sobe 1,6 ponto em outubro, aponta FGV IBRE    Atividade Econômica               Inflação
@@ -54,7 +54,7 @@ Setor Externo e Câmbio                    1                0         0         
  49                   Rendimento médio real dos trabalhadores atinge o maior valor da série    Mercado de Trabalho    Atividade Econômica
  59                       Uso da capacidade instalada da indústria sobe para 81,6% em junho    Atividade Econômica Setor Externo e Câmbio
 
-=== Previsoes (ordenadas da menos para a mais confiante) ===
+=== Previsões (da mais duvidosa para a mais confiante) ===
  id     categoria_prevista                                                                                titulo  margem
   4    Atividade Econômica       Vendas no varejo avançam 0,7% em julho com impulso do comércio de supermercados   0.011
  31               Inflação                   Confiança do comércio cai pelo segundo mês seguido, aponta sondagem   0.015
