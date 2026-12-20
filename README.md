@@ -6,8 +6,8 @@ Neste projeto eu limpo 63 notícias econômicas (fictícias, de 2024), monto um 
 
 - **Limpeza:** os textos vieram cheios de HTML e rodapés de site. Depois da limpeza ficaram **60 notícias** (tirei 1 vazia e 2 duplicadas).
 - **Busca:** acerta bem quando a consulta tem um tema só. Exemplo: em "valorização do dólar" ela encontrou uma notícia sobre "desvalorização do real", sem as mesmas palavras.
-- **Classificação (TF-IDF):** cerca de **75% de acerto** na validação (intervalo de confiança de 95%: 61% a 85%), contra 10% de um chute fixo. O ponto fraco é a categoria **Atividade Econômica**, que o modelo quase nunca acerta.
-- **Bônus (embeddings):** trocando o TF-IDF pelos embeddings da Etapa 2, o acerto sobe para cerca de **86%**, e "Atividade Econômica" passa de 1 para 7 acertos em 8.
+- **Classificação (TF-IDF):** cerca de **79% de acerto** na validação cruzada, contra 10% de um chute fixo. Na previsão fora da amostra foram 36 de 48 (75%, intervalo de confiança de 95%: 61% a 85%). O ponto fraco é a categoria **Atividade Econômica**, que o modelo quase nunca acerta.
+- **Bônus (embeddings):** trocando o TF-IDF pelos embeddings da Etapa 2, o acerto na validação cruzada sobe de 79% para cerca de **86%** (fora da amostra: de 36 para 42 acertos em 48), e "Atividade Econômica" passa de 1 para 7 acertos em 8.
 - **Confiança nas previsões:** moderada. Espero de 2 a 4 erros nas 12 previsões, e aponto abaixo quais são as mais duvidosas.
 
 ## Como rodar
@@ -238,7 +238,7 @@ Por isso mantive o `previsoes.csv` com o TF-IDF, que é o que o desafio pede. As
 
 **O que funcionou**
 - A limpeza tirou todo o lixo e foi conferida no final.
-- Os três modelos ficaram muito acima do chute fixo (cerca de 75% contra 10%), mesmo com só 48 notícias.
+- Os três modelos ficaram muito acima do chute fixo (de 74% a 79% contra 10% na validação cruzada), mesmo com só 48 notícias.
 - No bônus, os embeddings resolveram boa parte do problema de "Atividade Econômica".
 - A avaliação evitou dois erros comuns: a mesma notícia no treino e no teste (por isso tirei as duplicadas) e o TF-IDF "espiando" o teste.
 
