@@ -1,0 +1,13 @@
+id,categoria_prevista,titulo,margem
+4,Atividade Econômica,"Vendas no varejo avançam 0,7% em julho com impulso do comércio de supermercados",0.011
+31,Inflação,"Confiança do comércio cai pelo segundo mês seguido, aponta sondagem",0.015
+61,Setor Externo e Câmbio,Banco Central faz leilão de linha de US$ 2 bilhões para conter volatilidade do câmbio,0.02
+60,Contas Públicas,"Dívida bruta do governo geral sobe para 78,1% do PIB",0.037
+22,Setor Externo e Câmbio,"Dólar fecha acima de R$ 5,50 com aversão a risco no exterior",0.048
+33,Mercado de Trabalho,"Taxa de desocupação cai para 6,6% no trimestre encerrado em abril",0.049
+27,Contas Públicas,Tesouro capta R$ 31 bilhões em leilão de títulos públicos com alta nas taxas,0.059
+41,Inflação,"INCC-M sobe 0,62% e custo da construção reflete reajuste da mão de obra",0.069
+29,Mercado de Trabalho,"Número de trabalhadores por aplicativo passa de 1,7 milhão, aponta IBGE",0.07
+42,Inflação,IPA agropecuário recua e reduz pressão sobre os preços ao consumidor,0.077
+37,Política Monetária,Fed mantém juros nos EUA e Copom avalia impacto sobre a política monetária brasileira,0.1
+16,Política Monetária,Juros futuros sobem após fala de dirigente do Banco Central,0.118

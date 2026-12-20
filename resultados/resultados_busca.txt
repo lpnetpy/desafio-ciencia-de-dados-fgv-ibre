@@ -1,0 +1,20 @@
+
+Query: "déficit fiscal e endividamento do governo"
+  1. [0.777] (id 1, Contas Públicas) Despesa com juros da dívida pública chega a 6,2% do PIB em doze meses
+  2. [0.758] (id 40, Contas Públicas) Governo central tem déficit primário de R$ 18,4 bilhões em maio
+  3. [0.738] (id 60, nan) Dívida bruta do governo geral sobe para 78,1% do PIB
+
+Query: "queda da atividade industrial"
+  1. [0.713] (id 63, Mercado de Trabalho) Indústria fecha vagas em dois meses seguidos, mostram dados do Caged
+  2. [0.605] (id 48, Atividade Econômica) Produção industrial recua 0,9% em abril e interrompe sequência de altas
+  3. [0.564] (id 41, nan) INCC-M sobe 0,62% e custo da construção reflete reajuste da mão de obra
+
+Query: "valorização do dólar e impacto nas exportações"
+  1. [0.596] (id 22, nan) Dólar fecha acima de R$ 5,50 com aversão a risco no exterior
+  2. [0.551] (id 6, Setor Externo e Câmbio) Real tem a maior desvalorização entre moedas emergentes em 2024
+  3. [0.545] (id 38, Setor Externo e Câmbio) Importações de bens de capital caem 5% e refletem juros elevados
+
+Query: "desigualdade de gênero no mercado de trabalho"
+  1. [0.666] (id 62, Mercado de Trabalho) Desemprego entre mulheres é 2,8 pontos percentuais maior do que entre homens
+  2. [0.570] (id 28, Mercado de Trabalho) Subutilização da força de trabalho cai para 15,7% e é a menor desde 2015
+  3. [0.517] (id 49, Mercado de Trabalho) Rendimento médio real dos trabalhadores atinge o maior valor da série

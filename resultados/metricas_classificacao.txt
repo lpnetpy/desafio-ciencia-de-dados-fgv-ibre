@@ -1,0 +1,70 @@
+Rotuladas: 48 | sem categoria: 12
+Noticias por categoria:
+categoria
+Contas Públicas           8
+Mercado de Trabalho       8
+Política Monetária        8
+Setor Externo e Câmbio    8
+Inflação                  8
+Atividade Econômica       8
+
+=== Validacao cruzada (5 folds x 5 repeticoes) ===
+Baseline (classe mais frequente)   acuracia=0.104 (+-0.005)  F1-macro=0.032 (+-0.001)
+Regressao Logistica                acuracia=0.735 (+-0.142)  F1-macro=0.688 (+-0.151)
+LinearSVC                          acuracia=0.777 (+-0.129)  F1-macro=0.727 (+-0.141)
+ComplementNB                       acuracia=0.785 (+-0.130)  F1-macro=0.744 (+-0.128)
+
+Modelo escolhido (maior F1-macro medio): ComplementNB
+
+=== Relatorio por classe (previsoes fora da amostra) ===
+                        precision    recall  f1-score   support
+
+   Atividade Econômica       0.33      0.12      0.18         8
+       Contas Públicas       0.88      0.88      0.88         8
+              Inflação       0.73      1.00      0.84         8
+   Mercado de Trabalho       0.86      0.75      0.80         8
+    Política Monetária       0.73      1.00      0.84         8
+Setor Externo e Câmbio       0.75      0.75      0.75         8
+
+              accuracy                           0.75        48
+             macro avg       0.71      0.75      0.72        48
+          weighted avg       0.71      0.75      0.72        48
+
+Matriz de confusao (linhas = real, colunas = previsto):
+                        Atividade Econômica  Contas Públicas  Inflação  Mercado de Trabalho  Política Monetária  Setor Externo e Câmbio
+Atividade Econômica                       1                1         2                    1                   1                       2
+Contas Públicas                           0                7         0                    0                   1                       0
+Inflação                                  0                0         8                    0                   0                       0
+Mercado de Trabalho                       1                0         1                    6                   0                       0
+Política Monetária                        0                0         0                    0                   8                       0
+Setor Externo e Câmbio                    1                0         0                    0                   1                       6
+
+12 erros de 48:
+ id                                                                                  titulo              categoria               previsto
+  6                         Real tem a maior desvalorização entre moedas emergentes em 2024 Setor Externo e Câmbio     Política Monetária
+ 19                       Confiança da indústria sobe 1,6 ponto em outubro, aponta FGV IBRE    Atividade Econômica               Inflação
+ 23 Reajustes salariais em negociações coletivas superam a inflação pelo décimo mês seguido    Mercado de Trabalho               Inflação
+ 32                         Volume de serviços sobe 0,5% em agosto e atinge patamar recorde    Atividade Econômica    Mercado de Trabalho
+ 34               Safra recorde de soja eleva a projeção de crescimento do PIB agropecuário    Atividade Econômica        Contas Públicas
+ 35      Câmara aprova regulamentação da reforma tributária e define alíquota de referência        Contas Públicas     Política Monetária
+ 38                        Importações de bens de capital caem 5% e refletem juros elevados Setor Externo e Câmbio    Atividade Econômica
+ 43                       IBC-Br indica expansão de 0,3% da atividade econômica em setembro    Atividade Econômica     Política Monetária
+ 44               Taxa de investimento atinge 17,8% do PIB e acende otimismo sobre a oferta    Atividade Econômica Setor Externo e Câmbio
+ 48                 Produção industrial recua 0,9% em abril e interrompe sequência de altas    Atividade Econômica               Inflação
+ 49                   Rendimento médio real dos trabalhadores atinge o maior valor da série    Mercado de Trabalho    Atividade Econômica
+ 59                       Uso da capacidade instalada da indústria sobe para 81,6% em junho    Atividade Econômica Setor Externo e Câmbio
+
+=== Previsoes (ordenadas da menos para a mais confiante) ===
+ id     categoria_prevista                                                                                titulo  margem
+  4    Atividade Econômica       Vendas no varejo avançam 0,7% em julho com impulso do comércio de supermercados   0.011
+ 31               Inflação                   Confiança do comércio cai pelo segundo mês seguido, aponta sondagem   0.015
+ 61 Setor Externo e Câmbio Banco Central faz leilão de linha de US$ 2 bilhões para conter volatilidade do câmbio   0.020
+ 60        Contas Públicas                                  Dívida bruta do governo geral sobe para 78,1% do PIB   0.037
+ 22 Setor Externo e Câmbio                          Dólar fecha acima de R$ 5,50 com aversão a risco no exterior   0.048
+ 33    Mercado de Trabalho                     Taxa de desocupação cai para 6,6% no trimestre encerrado em abril   0.049
+ 27        Contas Públicas          Tesouro capta R$ 31 bilhões em leilão de títulos públicos com alta nas taxas   0.059
+ 41               Inflação               INCC-M sobe 0,62% e custo da construção reflete reajuste da mão de obra   0.069
+ 29    Mercado de Trabalho               Número de trabalhadores por aplicativo passa de 1,7 milhão, aponta IBGE   0.070
+ 42               Inflação                  IPA agropecuário recua e reduz pressão sobre os preços ao consumidor   0.077
+ 37     Política Monetária Fed mantém juros nos EUA e Copom avalia impacto sobre a política monetária brasileira   0.100
+ 16     Política Monetária                           Juros futuros sobem após fala de dirigente do Banco Central   0.118
