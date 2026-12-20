@@ -255,4 +255,4 @@ Por isso mantive o `previsoes.csv` com o TF-IDF, que é o que o desafio pede. As
 
 ## Uso de IA
 
-Usei o Claude (Anthropic) como apoio para escrever o código e analisar os resultados. As decisões e as conclusões foram revisadas por mim.
+Usei IA como apoio para escrever o código e analisar os resultados. As decisões e as conclusões foram revisadas por mim.
